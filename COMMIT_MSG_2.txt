@@ -1,0 +1,3 @@
+Add gitignore and remove generated artifacts.
+
+Keep the repository clean by excluding build output and temporary commit helper files from version control.
