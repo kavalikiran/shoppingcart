@@ -3,3 +3,4 @@ target/
 .DS_Store
 Thumbs.db
 COMMIT_MSG.txt
+COMMIT_MSG*.txt
