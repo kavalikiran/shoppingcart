@@ -1,0 +1,3 @@
+Initial scaffold for shopping cart backend.
+
+Set up a Spring Boot shopping cart application with Web MVC, Spring Security, MongoDB persistence, Docker Compose for Mongo, health endpoints, and a passing test suite.
