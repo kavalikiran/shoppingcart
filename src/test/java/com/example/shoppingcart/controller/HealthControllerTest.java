@@ -35,6 +35,7 @@ class HealthControllerTest {
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.module").value("shopping-cart"))
+                .andExpect(jsonPath("$.endpoint").value("health"))
                 .andExpect(jsonPath("$.status").value("UP"))
                 .andExpect(jsonPath("$.mongo").value("UP"));
     }
@@ -46,6 +47,7 @@ class HealthControllerTest {
 
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.endpoint").value("health"))
                 .andExpect(jsonPath("$.status").value("DOWN"))
                 .andExpect(jsonPath("$.mongo").value("DOWN"));
     }

@@ -23,7 +23,7 @@ public class HealthController {
 
     @GetMapping
     public ResponseEntity<Map<String, Object>> health() {
-        return readiness();
+        return readinessResponse("health");
     }
 
     @GetMapping("/live")
@@ -36,8 +36,12 @@ public class HealthController {
 
     @GetMapping("/ready")
     public ResponseEntity<Map<String, Object>> readiness() {
+        return readinessResponse("readiness");
+    }
+
+    private ResponseEntity<Map<String, Object>> readinessResponse(String endpointName) {
         Map<String, Object> body = baseBody();
-        body.put("endpoint", "readiness");
+        body.put("endpoint", endpointName);
 
         try {
             mongoTemplate.executeCommand("{ ping: 1 }");
